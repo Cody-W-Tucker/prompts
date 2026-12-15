@@ -5,7 +5,7 @@ The functionality lives in the public Cognitive-Assistant repository, which this
 Change tools, rules and worker instructions there, never here.
 
 - `persona/workspaces/`: interview notes, human profiles, alignment artifacts and persona skills, exposed as `lib.artifacts`.
-- `state/`: `$CA_HOME`, with the append-only ledgers and blind-test snapshots. Cards and compile runs are rebuilt and stay out of git.
+- `state/`: `$CA_HOME`, with the append-only ledgers, compile runs and blind-test snapshots. Cards are rebuilt and stay out of git.
 
 Enter with `nix develop`. It sets `CA_REPO` and `CA_HOME` and links the `persona-interview` skill.
 Never edit ledgers or interview notes by hand, and never read a `blind-test-notes.md` while writing the persona: those answers test it.
