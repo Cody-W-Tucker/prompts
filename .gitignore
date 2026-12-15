@@ -1,0 +1,8 @@
+.direnv
+.env
+result
+.agents/skills/persona-interview
+*.lock
+!flake.lock
+state/cards/
+state/compile/

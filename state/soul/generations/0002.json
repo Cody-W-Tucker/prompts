@@ -1,0 +1,12 @@
+{
+  "added": [],
+  "bootstrapChanged": false,
+  "bootstrapSha256": "db52944de5397059d5951c67f04a53edf537da1f78b10241ca61a2f969eeb2ab",
+  "createdAt": "2026-11-19T16:24:23+00:00",
+  "generation": 2,
+  "parent": 1,
+  "reason": "activation",
+  "records": [],
+  "removed": [],
+  "sha256": "110c8e520e47fd2baf5e261351420292d84761e438e4def454bb94b0227de468"
+}
