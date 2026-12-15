@@ -4,4 +4,3 @@ result
 .agents/skills/persona-interview
 *.lock
 !flake.lock
-state/cards/

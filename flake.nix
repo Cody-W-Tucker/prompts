@@ -1,5 +1,5 @@
 {
-  description = "Private prompts, persona and experiment records, built with Cognitive-Assistant";
+  description = "Prompts and persona, built with Cognitive-Assistant";
 
   inputs.library.url = "github:Cody-W-Tucker/Cognitive-Assistant";
 
@@ -46,7 +46,6 @@
             shellHook = ''
               export PYTHONPATH=${library}/persona
               export CA_REPO="$PWD"
-              export CA_HOME="$PWD/state"
               mkdir -p .agents/skills
               ln -sfn ${library}/.agents/skills/persona-interview .agents/skills/persona-interview
             '';
