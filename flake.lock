@@ -95,11 +95,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797378966,
-        "narHash": "sha256-6FvnwwH1pKCCNTn6oPApeL8XAWdNs4fd9lUXPp3XCFg=",
+        "lastModified": 1797379966,
+        "narHash": "sha256-CwFT8U6nphACGAsgSgiN8NsP3AEjfhA7wPliVJ+N3Z8=",
         "owner": "Cody-W-Tucker",
         "repo": "Cognitive-Assistant",
-        "rev": "2636b7c429cb7422fa9c596c4b2fc1eb40dca065",
+        "rev": "f11a8e923fc2cbf22680c4247af0eade8d9d1650",
         "type": "github"
       },
       "original": {
