@@ -1,0 +1,24 @@
+{
+  "id": "nixos-merge-approvals",
+  "noticed": "Too much back and forth: finished work waits for a reply that only says to merge it.",
+  "cause": "The project instructions told agents to merge only when the person authorized it.",
+  "change": "Agents merge their own pull requests once checks pass, and stop only for an open question or a requested review (nix-config #186).",
+  "expect": "Replies that only approve a merge nearly disappear.",
+  "direction": "down",
+  "changed_at": "2026-12-16T01:03:36+00:00",
+  "enough": 85,
+  "detector": {
+    "reply": "^(yes|yeah|yep|ok|okay|sure|please|go ahead|and|,|\\.|!|\\s|just)*\\bmerge( (it|this|both|them|all|the pr|\\d+))*[.!\\s]*$",
+    "project": "/etc/nixos"
+  },
+  "baseline": {
+    "exchanges": 829,
+    "hits": 48,
+    "sessions": 168,
+    "sessions_hit": 39,
+    "since": "2026-11-16T01:03:36+00:00"
+  },
+  "opened_at": "2026-12-16T01:04:26+00:00",
+  "opened_by": "ses_d83f7766dffdHIlfgxs2qIFZro",
+  "verdict": null
+}
