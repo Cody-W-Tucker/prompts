@@ -10,7 +10,10 @@
       forEachSystem = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
     in
     {
-      lib.artifacts = library.lib.mkArtifacts ./persona/workspaces;
+      lib = {
+        artifacts = library.lib.mkArtifacts ./.;
+        context = library.lib.mkContext ./.;
+      };
 
       packages = forEachSystem (
         system:
@@ -23,7 +26,7 @@
           after-merge = pkgs.writeShellApplication {
             name = "after-merge";
             runtimeInputs = [ tools.langfuse-push ];
-            text = ''exec langfuse-push --source prompts "$@"'';
+            text = ''exec langfuse-push --source prompts --library ${library} "$@"'';
           };
         }
       );
