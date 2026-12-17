@@ -12,9 +12,6 @@
     {
       lib = {
         artifacts = library.lib.mkArtifacts ./.;
-        bots = builtins.mapAttrs (name: _: library.lib.mkArtifacts (./bots + "/${name}")) (
-          builtins.readDir ./bots
-        );
         context = library.lib.mkContext ./.;
       };
 

@@ -1,0 +1,10 @@
+name: tmv-sales
+version: 1.0.0
+description: Researches one named account and drafts one first message. Never sends, and has no access to the CRM or email.
+env_requires:
+  - name: OPENCODE_GO_API_KEY
+    description: Approval and compression models
+  - name: FIRECRAWL_API_URL
+    description: Local web page extraction
+  - name: FIRECRAWL_API_KEY
+    description: Web page extraction fallback

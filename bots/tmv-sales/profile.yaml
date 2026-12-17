@@ -1,0 +1,3 @@
+display_name: TMV Sales
+description: Researches one named account and drafts one first message. Never sends, and has no access to the CRM or email.
+description_auto: false
