@@ -4,16 +4,19 @@
       "inputs": {
         "flake-parts": [
           "library",
+          "playbook",
           "llm-agents",
           "flake-parts"
         ],
         "nixpkgs": [
           "library",
+          "playbook",
           "llm-agents",
           "nixpkgs"
         ],
         "systems": [
           "library",
+          "playbook",
           "llm-agents",
           "systems"
         ]
@@ -51,6 +54,7 @@
       "inputs": {
         "nixpkgs-lib": [
           "library",
+          "playbook",
           "llm-agents",
           "nixpkgs"
         ]
@@ -72,7 +76,7 @@
     "iets": {
       "inputs": {
         "crane": "crane",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1796682722,
@@ -90,16 +94,15 @@
     },
     "library": {
       "inputs": {
-        "iets": "iets",
-        "llm-agents": "llm-agents",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs",
+        "playbook": "playbook"
       },
       "locked": {
-        "lastModified": 1797383725,
-        "narHash": "sha256-5ZOFDrkO6ug8XQ9wADL8a2afJR0IbC37paocCZmKO68=",
+        "lastModified": 1797527927,
+        "narHash": "sha256-iSLs335ZXR27VshzuqBodgZCXepkc0J4qdKhStbjQb0=",
         "owner": "Cody-W-Tucker",
         "repo": "Cognitive-Assistant",
-        "rev": "099e143b569c6499ebb3c4f314fc113e814e8637",
+        "rev": "cb252b268dad413eed3bca5af5dd70fd08c5e9b0",
         "type": "github"
       },
       "original": {
@@ -112,7 +115,7 @@
       "inputs": {
         "bun2nix": "bun2nix",
         "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "systems": "systems"
       },
       "locked": {
@@ -133,6 +136,20 @@
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "revCount": 1133805,
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1133805%2Brev-c555305170f8bdcc9d420912c04cdf3d6d61d08c/01a23573-2b50-7ea0-a82e-dfd6fbc28342/source.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://flakehub.com/f/NixOS/nixpkgs/0.1"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
         "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
@@ -145,7 +162,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1796122893,
         "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
@@ -161,7 +178,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
@@ -173,6 +190,26 @@
       "original": {
         "type": "tarball",
         "url": "https://flakehub.com/f/NixOS/nixpkgs/0.1"
+      }
+    },
+    "playbook": {
+      "inputs": {
+        "iets": "iets",
+        "llm-agents": "llm-agents",
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1797434987,
+        "narHash": "sha256-4gC/SjYo2ZDWIxXvgYYUVx9S5Ee/DE+15BVHxKqAIjE=",
+        "owner": "Cody-W-Tucker",
+        "repo": "dev-templates",
+        "rev": "4403b661c2c75384d7f40d09a4d4e9b29930e646",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Cody-W-Tucker",
+        "repo": "dev-templates",
+        "type": "github"
       }
     },
     "root": {
