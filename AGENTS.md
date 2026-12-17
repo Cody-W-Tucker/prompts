@@ -6,7 +6,7 @@ Change tools, rules and worker instructions there, never here.
 
 - `SOUL.md`: the persona.
 - `skills/<slug>/`: one skill each, with no grouping folders.
-- `bots/<name>/`: one specialist bot each, with its own `SOUL.md` and `skills/<slug>/`, written by hand. It says who the bot is and how it works. Its tools, model and limits are set in `nix-config`, and what it learns stays in Hermes. Skill names are unique across the whole repository.
+- `bots/<name>/`: one specialist bot each, as a Hermes profile distribution written by hand: `SOUL.md`, `skills/<slug>/`, `config.yaml` for its tools and limits, and `distribution.yaml`. `bots/README.md` says how Hermes installs one. These are seeds: the installed bot owns its copies. Skill names are unique across the whole repository.
 - `context.json` and `context/`: what each coding agent is told everywhere. It lists intents from here and from the library's `harness/context/`, in order.
 - `lessons/`: one JSON record per lesson about working with agents that is personal rather than a rule any project could take. The library's `playbook/lessons/` holds the rest, in the same shape.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
