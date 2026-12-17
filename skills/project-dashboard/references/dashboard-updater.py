@@ -9,16 +9,17 @@ is replaced; manual notes and structure outside markers are preserved.
 Designed for cron: produces no output unless something changed.
 """
 
+import os
+import re
 import sqlite3
 import subprocess
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 PROJECTS_ROOT = Path("/data/projects")
 DASHBOARD = PROJECTS_ROOT / "DASHBOARD.md"
-CRM_DB = Path("/data/crm/crm.db")
+CRM_DB = Path(os.environ.get("CRM_DB", "/var/lib/hermes/crm/crm.db"))
 NOW = datetime.now(timezone.utc)
 CT_TZ = ZoneInfo("America/Chicago")
 
