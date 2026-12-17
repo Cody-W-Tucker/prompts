@@ -93,7 +93,7 @@ Key implementation details:
 - Use `re.DOTALL` for multi-line marker matching
 - Timestamp regex: `r"> \*\*Last auto-refresh:\*\* .*"` — plain markdown, NOT HTML (no `</p>`)
 - `subprocess.run` with `timeout=10` per git command to handle large/broken repos
-- CRM database path may vary; check `/data/crm/crm.db` as default
+- The CRM database is `$CRM_DB`, or `/var/lib/hermes/crm/crm.db` when that is unset
 
 ## Pitfalls
 
