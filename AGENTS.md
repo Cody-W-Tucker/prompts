@@ -8,11 +8,11 @@ Change tools, rules and worker instructions there, never here.
 - `skills/<slug>/`: one skill each, with no grouping folders.
 - `bots/<name>/`: one specialist bot each, as a Hermes profile distribution written by hand: `SOUL.md`, `skills/<slug>/`, `config.yaml` for its tools and limits, and `distribution.yaml`. `bots/README.md` says how Hermes installs one. These are seeds: the installed bot owns its copies. Skill names are unique across the whole repository.
 - `context.json` and `context/`: what each coding agent is told everywhere. It lists intents from here and from the library's `harness/context/`, in order.
-- `lessons/`: one JSON record per lesson about working with agents that is personal rather than a rule any project could take. The library's `playbook/lessons/` holds the rest, in the same shape.
+- `hermes/`: Hermes-specific SOUL wrapper prose (`soul-prefix.md` and `soul-suffix.md`), combined with `SOUL.md` by the system configuration.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
 
 Anything that exists to produce these, such as notes, profiles, candidates and ledgers, stays in `$CA_HOME` (default `~/.local/share/cognitive-assistant`). A prompt that implements a mechanism belongs in the library.
-The `persona-interview` workflow publishes the SOUL and its skills here when every gate passes. `skills/project-dashboard` is maintained by hand.
+The `persona-interview` workflow publishes the SOUL and its skills here when every gate passes.
 
 Enter with `nix develop`. It sets `CA_REPO` and links the `persona-interview` skill.
 Never edit ledgers or interview notes by hand, and never read a `blind-test-notes.md` while writing the persona: those answers test it.

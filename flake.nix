@@ -13,6 +13,10 @@
       lib = {
         artifacts = library.lib.mkArtifacts ./.;
         context = library.lib.mkContext ./.;
+        hermes = {
+          soulPrefix = ./hermes/soul-prefix.md;
+          soulSuffix = ./hermes/soul-suffix.md;
+        };
       };
 
       packages = forEachSystem (
