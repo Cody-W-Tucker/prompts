@@ -30,7 +30,7 @@
           after-merge = pkgs.writeShellApplication {
             name = "after-merge";
             runtimeInputs = [ tools.langfuse-push ];
-            text = ''exec langfuse-push --source prompts --library ${library} "$@"'';
+            text = ''exec langfuse-push --source prompts "$@"'';
           };
         }
       );

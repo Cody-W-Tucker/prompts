@@ -7,7 +7,7 @@ Change tools, rules and worker instructions there, never here.
 - `SOUL.md`: the persona.
 - `skills/<slug>/`: one skill each, with no grouping folders.
 - `bots/<name>/`: one specialist bot each, as a Hermes profile distribution written by hand: `SOUL.md`, `skills/<slug>/`, `config.yaml` for its tools and limits, and `distribution.yaml`. `bots/README.md` says how Hermes installs one. These are seeds: the installed bot owns its copies. Skill names are unique across the whole repository.
-- `context.json` and `context/`: what each coding agent is told everywhere. It lists intents from here and from the library's `harness/context/`, in order.
+- `context.json` and `context/`: what each coding agent is told everywhere. It lists intents from `context/`, in order.
 - `hermes/`: Hermes-specific SOUL wrapper prose (`soul-prefix.md` and `soul-suffix.md`), combined with `SOUL.md` by the system configuration.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
 
