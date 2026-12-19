@@ -1,0 +1,10 @@
+# Web and CRO — Hermes profile config
+# Website builds/PRs, viewport/form QA (browser), redirect maps, and CRO prioritization.
+# Full operational toolset; deploys, DNS, and live tests require explicit approval.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

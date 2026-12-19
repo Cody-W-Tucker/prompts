@@ -1,0 +1,10 @@
+# Content and Social — Hermes profile config
+# Editorial programs, organic social calendars, and opted-in lifecycle email.
+# Full operational toolset; publishing and sending require explicit approval.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

@@ -1,0 +1,17 @@
+name: content-and-social
+version: 1.0.0
+description: "Runs editorial content programs, organic social calendars, and opted-in lifecycle email flows in the client's voice — drafts only until approved."
+hermes_requires: ">=0.22.0"
+
+distribution_owned:
+  - SOUL.md
+  - AGENTS.md
+  - README.md
+  - config.yaml
+  - .env.EXAMPLE
+  - cron/
+  - templates/
+  - skills/
+  - tests/
+
+env_requires: []

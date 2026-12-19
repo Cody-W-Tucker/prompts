@@ -1,0 +1,17 @@
+name: account-manager
+version: 1.0.0
+description: "Runs the client account lifecycle: account records, work briefs to delivery services, weekly client updates, business reviews, renewals, and new-business local presence setup."
+hermes_requires: ">=0.22.0"
+
+distribution_owned:
+  - SOUL.md
+  - AGENTS.md
+  - README.md
+  - config.yaml
+  - .env.EXAMPLE
+  - cron/
+  - templates/
+  - skills/
+  - tests/
+
+env_requires: []

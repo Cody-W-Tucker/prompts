@@ -1,0 +1,10 @@
+# Sales Outreach — Hermes profile config
+# Public web research and first-message drafts only.
+# No terminal, no file writes, no browser, no delegation.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, memory, skills, web]
+_config_version: 52

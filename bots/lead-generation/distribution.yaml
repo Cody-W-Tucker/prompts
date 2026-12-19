@@ -1,0 +1,17 @@
+name: lead-generation
+version: 1.0.0
+description: "Runs evidence-qualified outbound email cohorts from campaign brief and prospect list through sequence drafting, reply triage, meeting handoff, and cohort readout."
+hermes_requires: ">=0.22.0"
+
+distribution_owned:
+  - SOUL.md
+  - AGENTS.md
+  - README.md
+  - config.yaml
+  - .env.EXAMPLE
+  - cron/
+  - templates/
+  - skills/
+  - tests/
+
+env_requires: []

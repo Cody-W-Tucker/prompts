@@ -1,0 +1,10 @@
+# Marketing Strategist — Hermes profile config
+# Research, positioning, battle cards, strategy plans, work briefs, reviews.
+# Browser enabled for competitor pages; no terminal or delegation.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, browser]
+_config_version: 52

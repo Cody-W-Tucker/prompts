@@ -1,0 +1,16 @@
+name: sales-outreach
+version: 1.0.0
+description: "Researches one named account at a time from public pages and drafts one first message for the owner to send. Read-only; never contacts anyone."
+hermes_requires: ">=0.22.0"
+
+distribution_owned:
+  - SOUL.md
+  - AGENTS.md
+  - README.md
+  - config.yaml
+  - .env.EXAMPLE
+  - templates/
+  - skills/
+  - tests/
+
+env_requires: []

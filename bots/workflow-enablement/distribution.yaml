@@ -1,0 +1,17 @@
+name: workflow-enablement
+version: 1.0.0
+description: "Client-embedded operations bot that runs approved recurring workflows inside a client's own tools and bridges data, approvals, and readouts with the agency."
+hermes_requires: ">=0.22.0"
+
+distribution_owned:
+  - SOUL.md
+  - AGENTS.md
+  - README.md
+  - config.yaml
+  - .env.EXAMPLE
+  - cron/
+  - templates/
+  - skills/
+  - tests/
+
+env_requires: []

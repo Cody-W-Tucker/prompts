@@ -1,0 +1,10 @@
+# Account Manager — Hermes profile config
+# Account records, work briefs, client updates, reviews, and new-business setup.
+# Full operational toolset; live sends and submissions require explicit approval.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

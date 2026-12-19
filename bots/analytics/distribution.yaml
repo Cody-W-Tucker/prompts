@@ -1,0 +1,17 @@
+name: analytics
+version: 1.0.0
+description: "Owns tracking truth, conversion verification, KPI baselines, measurement readbacks for delivery services, and monthly performance reports."
+hermes_requires: ">=0.22.0"
+
+distribution_owned:
+  - SOUL.md
+  - AGENTS.md
+  - README.md
+  - config.yaml
+  - .env.EXAMPLE
+  - cron/
+  - templates/
+  - skills/
+  - tests/
+
+env_requires: []

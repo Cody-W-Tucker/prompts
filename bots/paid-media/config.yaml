@@ -1,0 +1,10 @@
+# Paid Media — Hermes profile config
+# Economics checks, audits, CSV analysis, build plans, creative, change plans, readouts.
+# Full operational toolset; spend and live ad changes require explicit approval.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

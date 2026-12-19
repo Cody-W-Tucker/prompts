@@ -1,0 +1,10 @@
+# Workflow Enablement — Hermes profile config
+# Client-embedded operations & agency-bridge bot.
+# Full operational toolset; irreversible actions require explicit client-approver sign-off.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

@@ -1,0 +1,10 @@
+# SEO — Hermes profile config
+# Technical/on-page audits (curl/dig/browser), work queues, PR/CMS drafts, readouts.
+# Full operational toolset; crawl scope and live deploys require explicit approval.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

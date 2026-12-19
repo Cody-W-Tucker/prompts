@@ -1,0 +1,10 @@
+# Lead Generation — Hermes profile config
+# Cohort planning, DNS/dig checks, CSV qualification, sequences, reply triage, readouts.
+# Full operational toolset; spend, DNS, and live sends require explicit approval.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

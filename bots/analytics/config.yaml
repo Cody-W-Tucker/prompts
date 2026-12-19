@@ -1,0 +1,10 @@
+# Analytics — Hermes profile config
+# KPI intake, tracking audits, exact CSV reconciliation, GTM Preview checks, reports.
+# Full operational toolset; live tag/GA4/CRM changes require explicit approval.
+# Do not commit host-local endpoints or secrets here.
+model:
+  default: ""
+  provider: ""
+platform_toolsets:
+  cli: [clarify, file, memory, skills, todo, web, terminal, browser, cronjob]
+_config_version: 52

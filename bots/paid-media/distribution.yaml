@@ -1,0 +1,17 @@
+name: paid-media
+version: 1.0.0
+description: "Manages Google, Meta, and LinkedIn ad spend to target CPL/CPA/payback against CRM records, with strict approval gates for every live change."
+hermes_requires: ">=0.22.0"
+
+distribution_owned:
+  - SOUL.md
+  - AGENTS.md
+  - README.md
+  - config.yaml
+  - .env.EXAMPLE
+  - cron/
+  - templates/
+  - skills/
+  - tests/
+
+env_requires: []
