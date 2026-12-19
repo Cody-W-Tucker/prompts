@@ -1,1 +1,1 @@
-Give each worker a goal, scope, deliverable and only the context it needs. Ask for concise findings, source references, checks and uncertainties. Follow up with the same worker when it has the evidence.
+Give workers a scoped task and just enough context. Request brief findings, sources, checks and uncertainties. Reuse workers for follow-ups.

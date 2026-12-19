@@ -1,21 +1,23 @@
 { lib }:
 let
   personal = path: { inherit path; scope = "personal"; };
-  common = { devShell ? false }: [
+  common = { devShell ? false, shell ? true }: [
     ./context/delegate-independent-work.md
     ./context/brief-subagents.md
     ./context/track-background-jobs.md
     ./context/handle-shipping-gates.md
     ./context/verify-delegated-work.md
     (personal ./context/recover-missing-tools.md)
-  ] ++ lib.optional devShell ./context/enter-project-dev-shell.md ++ [
-    ./context/parallelize-independent-work.md
+  ] ++ lib.optional devShell ./context/enter-project-dev-shell.md
+    ++ lib.optional shell ./context/parallelize-independent-work.md ++ [
     ./context/target-file-reads.md
-    ./context/batch-file-edits.md
+  ] ++ lib.optional shell ./context/batch-file-edits.md ++ [
     ./context/minimize-diffs.md
+  ] ++ lib.optionals shell [
     ./context/omit-unnecessary-boilerplate.md
     ./context/preserve-signature-types.md
     ./context/match-report-depth.md
+  ] ++ [
     ./context/preserve-behavior-and-contracts.md
     ./context/limit-tool-output.md
     ./context/preserve-piped-check-status.md
@@ -26,7 +28,7 @@ let
   clients = {
     managed-shell = common { };
     minimal-shell = common { devShell = true; };
-    opencode = [ (personal ./context/accept-rtk-rewrites.md) ] ++ common { };
+    opencode = [ (personal ./context/accept-rtk-rewrites.md) ] ++ common { shell = false; };
   };
   pathOf = part: part.path or part;
   slug = part: lib.removeSuffix ".md" (builtins.baseNameOf (pathOf part));
