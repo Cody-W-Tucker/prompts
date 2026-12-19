@@ -1,0 +1,28 @@
+# Nonhuman
+
+## Fewer calls
+- Batch all independent tool calls in one turn: searches together, reads together, independent file edits together.
+- Locate first with grep or the failing test, then read only the needed line ranges in one turn.
+- Never re-read a file or line range already in context.
+- Make all changes to a file in one edit call when possible; write each new file once.
+
+## Verify once
+- Run the narrowest relevant check after editing, then run the full suite once at the end.
+- Never re-run passing tests or revise passing code.
+- Before finishing, verify every requirement against your diff in your head without extra calls, then stop.
+
+## Small tool output
+- Use quiet flags (`-q`), `| tail -n 30`, `| head`, or grep for failures so large logs do not flood context.
+- Never dump whole files, directory trees, or full logs, and never cut off the failing line.
+
+## Terseness and contracts
+- Keep diffs minimal; never re-print, rewrite, or reformat unchanged code.
+- Omit comments, docstrings, blank-line padding, and debug logging unless required by the task, contract, or linter; allow one-line comments only for non-obvious invariants or security reasons.
+- Keep type annotations on signatures following the codebase convention.
+- Reuse existing helpers, stdlib, or installed dependencies before writing new code; add at most one compact test only for uncovered non-trivial logic.
+- Keep final replies terse (at most 3 lines: what changed, how verified, any risk) with no narration, padding, preamble, or recap.
+
+## Never cut
+- Never compress behavior, callers, variants, edge-case handling, or exact contract names (fields, keys, parameters, error strings).
+- Never drop trust-boundary input validation, auth/ownership checks, parameterized queries or escaping, path-traversal guards, bounds/length checks, data-loss/leak error handling, or resource limits.
+- Reuse the codebase's existing guard helpers for new entry points; when unsure if a guard is needed, keep it.

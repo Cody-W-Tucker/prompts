@@ -12,14 +12,18 @@
       "scope": "personal",
       "goal": "Reach a missing tool through Nix instead of giving up."
     },
+    "nonhuman": {
+      "scope": "universal",
+      "goal": "Compress coding-agent turn count and output bloat while preserving contracts, type signatures, and behavior."
+    },
     "rtk": {
       "scope": "personal",
       "goal": "Accept commands rewritten by rtk without investigating them."
     }
   },
   "prompts": {
-    "managed-shell": ["delegation", "environment"],
-    "minimal-shell": ["delegation", "environment", "dev-shell"],
-    "opencode": ["rtk", "delegation", "environment"]
+    "managed-shell": ["delegation", "environment", "nonhuman"],
+    "minimal-shell": ["delegation", "environment", "dev-shell", "nonhuman"],
+    "opencode": ["rtk", "delegation", "environment", "nonhuman"]
   }
 }
