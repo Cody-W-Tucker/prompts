@@ -12,7 +12,7 @@
 - Before finishing, verify every requirement against your diff in your head without extra calls, then stop.
 
 ## Small tool output
-- Use quiet flags (`-q`), `| tail -n 30`, `| head`, or grep for failures so large logs do not flood context.
+- Use quiet flags (`-q`) or grep for the failure line so large logs do not flood context. If you pipe a check through `tail`/`head`/grep, propagate its exit status (`set -o pipefail` or `PIPESTATUS`) so a failure cannot look like a pass, and grep for the failure so truncation never drops the failing line.
 - Never dump whole files, directory trees, or full logs, and never cut off the failing line.
 
 ## Terseness and contracts
