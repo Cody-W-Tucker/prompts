@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Offline contract checks for the sales-outreach Hermes bot template. No model calls.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
@@ -21,21 +20,17 @@ for f in "${required_files[@]}"; do
   fi
 done
 
-# Ensure distribution.yaml has required metadata
 grep -q '^name: sales-outreach$' "$ROOT/distribution.yaml"
 grep -q '^distribution_owned:' "$ROOT/distribution.yaml"
 grep -q '^hermes_requires:' "$ROOT/distribution.yaml"
 
-# Ensure config.yaml has no host-local endpoints
 if grep -qE '127\.0\.0\.1|localhost|http://' "$ROOT/config.yaml"; then
   echo "FAIL: host-local URL found in config.yaml" >&2
   exit 1
 fi
 
-# Ensure templates/USER.md uses [unset] placeholders
 grep -q '\[unset\]' "$ROOT/templates/USER.md"
 
-# Ensure every skill has frontmatter name and description
 skill_count=0
 for skill in "$ROOT"/skills/*/SKILL.md; do
   [[ -f "$skill" ]] || continue

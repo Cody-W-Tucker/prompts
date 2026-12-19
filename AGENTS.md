@@ -4,11 +4,10 @@ This repository holds only finished things in use: the persona and its skills, a
 The functionality lives in the public Cognitive-Assistant repository, which this flake takes as its `library` input.
 Change tools, rules and worker instructions there, never here.
 
-- `SOUL.md`: the persona.
-- `skills/<slug>/`: one skill each, with no grouping folders.
+- `hermes/`: Hermes system wiring (`default.nix`), the persona (`SOUL.md`), its skills (`skills/<slug>/`, one skill each with no grouping folders), discrete SOUL prefix intents (`prefix/*.md`, each testable as an experiment), and `soul-suffix.md`.
+- `harness/`: coding-harness system wiring (`default.nix`), exposing `context.json` and `context/` to coding agents.
 - `bots/<name>/`: one specialist bot template each, as a self-contained Hermes profile distribution (`distribution.yaml`, `README.md`, `SOUL.md`, `AGENTS.md`, minimal `config.yaml`, `templates/USER.md` & `MEMORY.md`, `.env.EXAMPLE`, `skills/<slug>/`, and `tests/smoke.sh`). `bots/README.md` says how Hermes installs one. These are seeds: the installed bot owns its copies. Skill names are unique across the whole repository.
 - `context.json` and `context/`: what each coding agent is told everywhere. It lists intents from `context/`, in order.
-- `hermes/`: Hermes-specific SOUL wrapper prose (`soul-prefix.md` and `soul-suffix.md`), combined with `SOUL.md` by the system configuration.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
 
 Anything that exists to produce these, such as notes, profiles, candidates and ledgers, stays in `$CA_HOME` (default `~/.local/share/cognitive-assistant`). A prompt that implements a mechanism belongs in the library.
@@ -19,3 +18,10 @@ Never edit ledgers or interview notes by hand, and never read a `blind-test-note
 After a merge, `nix run .#after-merge` publishes prompts and skills to Langfuse.
 
 This repository is public. Write skills so they hold for any business, and keep names, target and skip lists, prices, phone numbers and real messages out of files, commits and pull requests. A bot reads those from its own Hermes memory.
+
+## Playbook
+
+Before your first edit in a session, run `nix run --inputs-from . playbook#playbook-agents -- show` and follow its output as part of this file.
+It says how a change is delivered, what the checks expect, where decisions go and how work is reported.
+Do not copy its text here: it comes from the playbook version this project runs, so an update brings the new text with it.
+Where this file says something different about this project, this file wins.

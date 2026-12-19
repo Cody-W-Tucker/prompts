@@ -1,22 +1,33 @@
 {
   description = "Prompts and persona, built with Cognitive-Assistant";
 
-  inputs.library.url = "github:Cody-W-Tucker/Cognitive-Assistant";
+  inputs = {
+    library.url = "github:Cody-W-Tucker/Cognitive-Assistant";
+    playbook = {
+      url = "github:Cody-W-Tucker/dev-templates";
+      inputs.nixpkgs.follows = "library/nixpkgs";
+    };
+  };
 
   outputs =
-    { library, ... }:
+    { self, library, playbook, ... }:
     let
       inherit (library.inputs) nixpkgs;
       forEachSystem = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
+      hermes = import ./hermes {
+        inherit library;
+        repoRoot = ./.;
+      };
+      harness = import ./harness {
+        inherit library;
+        repoRoot = ./.;
+      };
     in
     {
       lib = {
-        artifacts = library.lib.mkArtifacts ./.;
-        context = library.lib.mkContext ./.;
-        hermes = {
-          soulPrefix = ./hermes/soul-prefix.md;
-          soulSuffix = ./hermes/soul-suffix.md;
-        };
+        inherit (hermes) artifacts;
+        inherit (harness) context;
+        inherit hermes harness;
       };
 
       packages = forEachSystem (
@@ -27,6 +38,7 @@
         in
         {
           inherit (tools) ca ca-workflow;
+          turn-check = playbook.packages.${system}.playbook-turn-check;
           after-merge = pkgs.writeShellApplication {
             name = "after-merge";
             runtimeInputs = [ tools.langfuse-push ];
@@ -35,11 +47,26 @@
         }
       );
 
+      checks = forEachSystem (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          playbook = pkgs.runCommandLocal "playbook-lint" { } ''
+            cd ${self}
+            ${playbook.packages.${system}.playbook-lint}/bin/playbook-lint
+            touch $out
+          '';
+        }
+      );
+
       devShells = forEachSystem (
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
           tools = library.packages.${system};
+          playbookTools = playbook.packages.${system}.playbook-tools;
         in
         {
           default = pkgs.mkShell {
@@ -48,13 +75,14 @@
               tools.ca-workflow
               tools.langfuse
               tools.langfuse-push
-              tools.project
+              playbookTools
             ];
             shellHook = ''
               export PYTHONPATH=${library}/persona
               export CA_REPO="$PWD"
               mkdir -p .agents/skills
               ln -sfn ${library}/.agents/skills/persona-interview .agents/skills/persona-interview
+              ${playbookTools}/bin/playbook-open nix bash
             '';
           };
         }

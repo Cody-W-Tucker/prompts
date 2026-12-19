@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Offline contract checks for the lead-generation Hermes bot template. No model calls.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
