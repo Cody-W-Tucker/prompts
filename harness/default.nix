@@ -6,21 +6,17 @@ let
     ./context/brief-subagents.md
     ./context/track-background-jobs.md
     ./context/handle-shipping-gates.md
-    ./context/require-opencode-go-opt-in.md
     ./context/verify-delegated-work.md
     (personal ./context/recover-missing-tools.md)
   ] ++ lib.optional devShell ./context/enter-project-dev-shell.md ++ [
     ./context/parallelize-independent-work.md
     ./context/target-file-reads.md
-    ./context/avoid-redundant-reads.md
     ./context/batch-file-edits.md
-    ./context/check-requirement-coverage.md
     ./context/minimize-diffs.md
     ./context/omit-unnecessary-boilerplate.md
     ./context/preserve-signature-types.md
     ./context/match-report-depth.md
     ./context/preserve-behavior-and-contracts.md
-    ./context/sequence-verification-runs.md
     ./context/limit-tool-output.md
     ./context/preserve-piped-check-status.md
     ./context/reuse-existing-code.md
