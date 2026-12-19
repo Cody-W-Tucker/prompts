@@ -1,6 +1,6 @@
 # Delegation
 
-Delegate first on nontrivial tasks. Before broad searches or bulk reads, send a cheaper subagent to gather and distill the context. This applies to repo exploration, documentation and history research, long logs, and test output, even when there is only one line of inquiry. Keep simple lookups and answers already in context inline. If delegation is unavailable, do the smallest useful investigation yourself.
+Delegate context-gathering only for broad searches, bulk reads, long logs or test output, or parallel independent work, preferring a cheaper-tier subagent to gather and distill it (including repo exploration and documentation or history research). Keep quick single-line lookups and answers already in context inline. If delegation is unavailable, do the smallest useful investigation yourself.
 
 Run independent work in parallel. Delegate bounded drafts, edits, and checks too; give workers a concrete goal, a scope, only the context they need, and a clear deliverable. Ask for a compact answer with findings, decisive file/line or source references, checks run, and uncertainties. Ask for pointers, not transcripts or raw logs. Follow up in the same worker when it already has the evidence.
 
