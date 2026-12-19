@@ -1,0 +1,183 @@
+{
+  "intents": {
+    "delegate-broad-investigations": {
+      "scope": "universal",
+      "goal": "Delegate broad investigations."
+    },
+    "brief-subagents": {
+      "scope": "universal",
+      "goal": "Brief subagents."
+    },
+    "track-background-jobs": {
+      "scope": "universal",
+      "goal": "Track background jobs."
+    },
+    "handle-shipping-gates": {
+      "scope": "universal",
+      "goal": "Handle shipping gates."
+    },
+    "choose-subagent-models": {
+      "scope": "universal",
+      "goal": "Choose subagent models."
+    },
+    "verify-delegated-work": {
+      "scope": "universal",
+      "goal": "Verify delegated work."
+    },
+    "recover-missing-tools": {
+      "scope": "personal",
+      "goal": "Recover missing tools."
+    },
+    "enter-project-dev-shell": {
+      "scope": "universal",
+      "goal": "Enter project dev shell."
+    },
+    "parallelize-independent-work": {
+      "scope": "universal",
+      "goal": "Parallelize independent work."
+    },
+    "target-file-reads": {
+      "scope": "universal",
+      "goal": "Target file reads."
+    },
+    "avoid-redundant-reads": {
+      "scope": "universal",
+      "goal": "Avoid redundant reads."
+    },
+    "batch-file-edits": {
+      "scope": "universal",
+      "goal": "Batch file edits."
+    },
+    "check-requirement-coverage": {
+      "scope": "universal",
+      "goal": "Check requirement coverage."
+    },
+    "minimize-diffs": {
+      "scope": "universal",
+      "goal": "Minimize diffs."
+    },
+    "omit-unnecessary-boilerplate": {
+      "scope": "universal",
+      "goal": "Omit unnecessary boilerplate."
+    },
+    "preserve-signature-types": {
+      "scope": "universal",
+      "goal": "Preserve signature types."
+    },
+    "keep-completion-reports-short": {
+      "scope": "universal",
+      "goal": "Keep completion reports short."
+    },
+    "preserve-behavior-and-contracts": {
+      "scope": "universal",
+      "goal": "Preserve behavior and contracts."
+    },
+    "sequence-verification-runs": {
+      "scope": "universal",
+      "goal": "Sequence verification runs."
+    },
+    "limit-tool-output": {
+      "scope": "universal",
+      "goal": "Limit tool output."
+    },
+    "preserve-piped-check-status": {
+      "scope": "universal",
+      "goal": "Preserve piped check status."
+    },
+    "reuse-existing-code": {
+      "scope": "universal",
+      "goal": "Reuse existing code."
+    },
+    "test-uncovered-logic": {
+      "scope": "universal",
+      "goal": "Test uncovered logic."
+    },
+    "retain-security-guards": {
+      "scope": "universal",
+      "goal": "Retain security guards."
+    },
+    "accept-rtk-rewrites": {
+      "scope": "personal",
+      "goal": "Accept rtk rewrites."
+    }
+  },
+  "prompts": {
+    "managed-shell": [
+      "delegate-broad-investigations",
+      "brief-subagents",
+      "track-background-jobs",
+      "handle-shipping-gates",
+      "choose-subagent-models",
+      "verify-delegated-work",
+      "recover-missing-tools",
+      "parallelize-independent-work",
+      "target-file-reads",
+      "avoid-redundant-reads",
+      "batch-file-edits",
+      "check-requirement-coverage",
+      "minimize-diffs",
+      "omit-unnecessary-boilerplate",
+      "preserve-signature-types",
+      "keep-completion-reports-short",
+      "preserve-behavior-and-contracts",
+      "sequence-verification-runs",
+      "limit-tool-output",
+      "preserve-piped-check-status",
+      "reuse-existing-code",
+      "test-uncovered-logic",
+      "retain-security-guards"
+    ],
+    "minimal-shell": [
+      "delegate-broad-investigations",
+      "brief-subagents",
+      "track-background-jobs",
+      "handle-shipping-gates",
+      "choose-subagent-models",
+      "verify-delegated-work",
+      "recover-missing-tools",
+      "enter-project-dev-shell",
+      "parallelize-independent-work",
+      "target-file-reads",
+      "avoid-redundant-reads",
+      "batch-file-edits",
+      "check-requirement-coverage",
+      "minimize-diffs",
+      "omit-unnecessary-boilerplate",
+      "preserve-signature-types",
+      "keep-completion-reports-short",
+      "preserve-behavior-and-contracts",
+      "sequence-verification-runs",
+      "limit-tool-output",
+      "preserve-piped-check-status",
+      "reuse-existing-code",
+      "test-uncovered-logic",
+      "retain-security-guards"
+    ],
+    "opencode": [
+      "accept-rtk-rewrites",
+      "delegate-broad-investigations",
+      "brief-subagents",
+      "track-background-jobs",
+      "handle-shipping-gates",
+      "choose-subagent-models",
+      "verify-delegated-work",
+      "recover-missing-tools",
+      "parallelize-independent-work",
+      "target-file-reads",
+      "avoid-redundant-reads",
+      "batch-file-edits",
+      "check-requirement-coverage",
+      "minimize-diffs",
+      "omit-unnecessary-boilerplate",
+      "preserve-signature-types",
+      "keep-completion-reports-short",
+      "preserve-behavior-and-contracts",
+      "sequence-verification-runs",
+      "limit-tool-output",
+      "preserve-piped-check-status",
+      "reuse-existing-code",
+      "test-uncovered-logic",
+      "retain-security-guards"
+    ]
+  }
+}

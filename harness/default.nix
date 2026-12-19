@@ -1,4 +1,4 @@
-{ library, repoRoot }:
+{ library }:
 {
-  context = library.lib.mkContext repoRoot;
+  context = library.lib.mkContext ./.;
 }

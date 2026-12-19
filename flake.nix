@@ -18,10 +18,7 @@
         inherit library;
         repoRoot = ./.;
       };
-      harness = import ./harness {
-        inherit library;
-        repoRoot = ./.;
-      };
+      harness = import ./harness { inherit library; };
     in
     {
       lib = {

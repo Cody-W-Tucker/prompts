@@ -4,10 +4,9 @@ This repository holds only finished things in use: the persona and its skills, a
 The functionality lives in the public Cognitive-Assistant repository, which this flake takes as its `library` input.
 Change tools, rules and worker instructions there, never here.
 
-- `hermes/`: Hermes system wiring (`default.nix`), the persona (`SOUL.md`), its skills (`skills/<slug>/`, one skill each with no grouping folders), discrete SOUL prefix intents (`prefix/*.md`, each testable as an experiment), and `soul-suffix.md`.
-- `harness/`: coding-harness system wiring (`default.nix`), exposing `context.json` and `context/` to coding agents.
+- `hermes/`: `default.nix` orders `prefix/` and `suffix/` parts around the published persona (`SOUL.md`). Skills live in `skills/<slug>/`, one skill each with no grouping folders.
+- `harness/`: `default.nix` composes coding prompts from `context/` in the order each client lists in `context.json`.
 - `bots/<name>/`: one specialist bot template each, as a self-contained Hermes profile distribution (`distribution.yaml`, `README.md`, `SOUL.md`, `AGENTS.md`, minimal `config.yaml`, `templates/USER.md` & `MEMORY.md`, `.env.EXAMPLE`, `skills/<slug>/`, and `tests/smoke.sh`). `bots/README.md` says how Hermes installs one. These are seeds: the installed bot owns its copies. Skill names are unique across the whole repository.
-- `context.json` and `context/`: what each coding agent is told everywhere. It lists intents from `context/`, in order.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
 
 Anything that exists to produce these, such as notes, profiles, candidates and ledgers, stays in `$CA_HOME` (default `~/.local/share/cognitive-assistant`). A prompt that implements a mechanism belongs in the library.
@@ -18,6 +17,10 @@ Never edit ledgers or interview notes by hand, and never read a `blind-test-note
 After a merge, `nix run .#after-merge` publishes prompts and skills to Langfuse.
 
 This repository is public. Write skills so they hold for any business, and keep names, target and skip lists, prices, phone numbers and real messages out of files, commits and pull requests. A bot reads those from its own Hermes memory.
+
+## Making a prompt change
+
+Use [change-prompt](.agents/skills/change-prompt/SKILL.md) before adding, editing, or reviewing prompt parts. Give each file one independently removable job and name it for that job.
 
 ## Playbook
 
