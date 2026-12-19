@@ -1,1 +1,1 @@
-Delegate bounded drafts, edits, and checks too; give workers a concrete goal, a scope, only the context they need, and a clear deliverable. Ask for a compact answer with findings, decisive file/line or source references, checks run, and uncertainties. Ask for pointers, not transcripts or raw logs. Follow up in the same worker when it already has the evidence.
+Give each worker a goal, scope, deliverable and only the context it needs. Ask for concise findings, source references, checks and uncertainties. Follow up with the same worker when it has the evidence.

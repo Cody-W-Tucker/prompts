@@ -1,1 +1,1 @@
-Handle each `project ship` gate when it resolves: if a wait expires, reattach with `project ship` and no arguments; bring every `ask-user` finding to the person; at `checks-passed`, share the PR link and stop for review.
+Reattach expired waits with `project ship` and no arguments. Bring every `ask-user` finding to the user. At `checks-passed`, share the PR link and follow the project's merge policy. Stop for review if requested or if merge authorization is unclear.

@@ -1,1 +1,1 @@
-Run the narrowest relevant check after editing, then run the full suite once, after the final edit. Never re-run passing tests or revise passing code, unless code changed since the run; a post-check edit voids the pass and needs a fresh narrow check.
+Start with the narrowest relevant check. Run the full suite on the final changes. Repeat checks when edits, flaky results or unresolved risks warrant it.

@@ -2,11 +2,11 @@
 let
   personal = path: { inherit path; scope = "personal"; };
   common = { devShell ? false }: [
-    ./context/delegate-broad-investigations.md
+    ./context/delegate-independent-work.md
     ./context/brief-subagents.md
     ./context/track-background-jobs.md
     ./context/handle-shipping-gates.md
-    ./context/choose-subagent-models.md
+    ./context/require-opencode-go-opt-in.md
     ./context/verify-delegated-work.md
     (personal ./context/recover-missing-tools.md)
   ] ++ lib.optional devShell ./context/enter-project-dev-shell.md ++ [
@@ -18,7 +18,7 @@ let
     ./context/minimize-diffs.md
     ./context/omit-unnecessary-boilerplate.md
     ./context/preserve-signature-types.md
-    ./context/keep-completion-reports-short.md
+    ./context/match-report-depth.md
     ./context/preserve-behavior-and-contracts.md
     ./context/sequence-verification-runs.md
     ./context/limit-tool-output.md
