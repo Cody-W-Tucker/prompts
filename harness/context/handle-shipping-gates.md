@@ -1,0 +1,1 @@
+Handle each `project ship` gate when it resolves: if a wait expires, reattach with `project ship` and no arguments; bring every `ask-user` finding to the person; at `checks-passed`, share the PR link and stop for review.

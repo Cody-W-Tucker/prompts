@@ -18,10 +18,7 @@
         inherit library;
         repoRoot = ./.;
       };
-      harness = import ./harness {
-        inherit library;
-        repoRoot = ./.;
-      };
+      harness = import ./harness { inherit (nixpkgs) lib; };
     in
     {
       lib = {
@@ -42,7 +39,10 @@
           after-merge = pkgs.writeShellApplication {
             name = "after-merge";
             runtimeInputs = [ tools.langfuse-push ];
-            text = ''exec langfuse-push --source prompts "$@"'';
+            text = ''
+              exec langfuse-push --source prompts \
+                --harness-manifest ${pkgs.writeText "harness-manifest.json" (builtins.toJSON harness.manifest)} "$@"
+            '';
           };
         }
       );

@@ -1,0 +1,1 @@
+Never drop trust-boundary input validation, auth/ownership checks, parameterized queries or escaping, path-traversal guards, bounds/length checks, data-loss/leak error handling, or resource limits. Reuse the codebase's existing guard helpers for new entry points; when unsure if a guard is needed, keep it.
