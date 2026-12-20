@@ -8,4 +8,9 @@ permissions:
 jobs:
   pr-gate:
     name: Playbook PR gate
-    uses: Cody-W-Tucker/dev-templates/.github/workflows/pr-gate.yml@92fe53fa7db4c8f0bfb9a37f5ec027d44474f69e
+    uses: Cody-W-Tucker/dev-templates/.github/workflows/pr-gate.yml@78a665bb97a532ec1629fd414b168620d2aae2a9
+  verify:
+    name: Playbook CI
+    permissions:
+      contents: read
+    uses: Cody-W-Tucker/dev-templates/.github/workflows/verify.yml@78a665bb97a532ec1629fd414b168620d2aae2a9
