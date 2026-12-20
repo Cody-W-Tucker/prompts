@@ -1,1 +1,1 @@
-Run long waits such as `project ship` and its No Mistakes pipeline as a tracked background job when the harness supports completion notifications, rather than a foreground command or a detached shell. Continue independent work while it runs; do not poll the job or its output, and do not submit or start a duplicate run.
+When completion notifications are available, run long waits like `project ship` as tracked background jobs. Continue independent work without polling or resubmitting.
