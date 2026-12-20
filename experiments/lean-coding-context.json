@@ -1,0 +1,27 @@
+{
+  "id": "lean-coding-context",
+  "noticed": "The always-loaded coding instructions grew while several rules repeated or fought the harness defaults.",
+  "cause": "Every habit was added as a permanent rule, including reply length, checking and delegation rules the harness already covers.",
+  "change": "The OpenCode context dropped from 5,040 to 2,334 bytes, removing the fixed reply limit and the rules upstream already states (prompts #8).",
+  "expect": "Replies asking for more or less detail stay as rare as before or become rarer.",
+  "direction": "down",
+  "changed_at": "2026-12-20T01:11:46+00:00",
+  "enough": 400,
+  "prompt": {
+    "name": "harness/context/opencode",
+    "version": 6
+  },
+  "detector": {
+    "reply": "\\b(too (long|verbose|short|brief)|more detail|elaborate|explain (that|further)|shorter|more concise|be specific|expand on|what do you mean)\\b"
+  },
+  "baseline": {
+    "exchanges": 1887,
+    "hits": 14,
+    "sessions": 372,
+    "sessions_hit": 12,
+    "since": "2026-11-20T01:11:46+00:00"
+  },
+  "opened_at": "2026-12-20T01:20:15+00:00",
+  "opened_by": "ses_d6f7b5b8dffeScKk1Re4F0xqgd",
+  "verdict": null
+}
