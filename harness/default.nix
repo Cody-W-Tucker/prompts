@@ -20,7 +20,6 @@ let
   ] ++ [
     ./context/preserve-behavior-and-contracts.md
     ./context/limit-tool-output.md
-    ./context/preserve-piped-check-status.md
     ./context/reuse-existing-code.md
     ./context/test-uncovered-logic.md
     ./context/retain-security-guards.md
