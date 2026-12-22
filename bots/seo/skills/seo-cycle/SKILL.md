@@ -21,10 +21,10 @@ Run the stages in order. Each stage reads the files the previous stage wrote in 
 
 Stages 6 and 7 not requested: mark them not applicable and continue. Missing exports or access: record the gap in the stage output, never estimate.
 
-## Crawl rules (Stage 2 and weekly checks)
+## Crawl rules (Stage 2, weekly checks and Stage 8 verification)
 
 1. Before any request, including fetching `sitemap.xml`, record in `brief.md`: origin, URL budget, depth, output path and who approved it. No approval, no requests.
-2. Crawl with self-hosted Firecrawl at `FIRECRAWL_API_URL` when it is set, within the approved budget, respecting `robots.txt`. Save raw results under `crawl/<date>/`.
+2. Crawl with self-hosted Firecrawl at `FIRECRAWL_API_URL` when it is set, configured to the approved origin in `brief.md` only and passing the recorded depth and URL budget, respecting `robots.txt`. Record any off-origin URL the crawler fetched as "not checked" and do not treat it as a lead. Save raw results under `crawl/<date>/`.
 3. A crawl row is a lead. Before fetching `<url>` itself, and before fetching each redirect target, resolve it against the current URL (handling relative and protocol-relative values) and check its origin against the approved origin in `brief.md`; off-origin means record the row as "not checked" and do not fetch. Confirm every status, redirect and final URL with an independent fetch, one hop at a time (`curl -sS -o /dev/null -w '%{http_code} %{url_effective} %{redirect_url}' <url>`), before it reaches `findings.csv`, counting each fetch made against the approved URL budget. A failed fetch is "not checked".
 4. If the Firecrawl service fetched any page through a hosted service, list those URLs under `fetchedOffMachine` in the run notes and tell the operator: those URLs left the host.
 5. Stop at a block, login wall or rate limit. On crawl failure, fall back to a supplied sitemap export and other exports and report the coverage gap; fetching `sitemap.xml` itself needs crawl approval under rule 1.
@@ -37,7 +37,7 @@ The bot does not edit client code or the CMS. A coding agent, or the client's na
 2. Fill `templates/change-package.md` into `changes/<change_id>.md` and add a `changes.csv` row with status `draft`. Before asking for approval, record `start_clicks`, `start_impressions`, `start_ctr` and `start_position` from the Search Console window cited for the queue item, ending before approval.
 3. Ask the site owner for approval. Denied or no answer: status `held`, site untouched. Approved: record approver and date, status `approved`, and hand the package to the deploy actor named in `brief.md`; where `brief.md` records deploy actor `none - packages only`, deliver the package and set `unshipped: no write path` instead.
 4. When the deploy actor reports it applied, set `applied` with the PR or draft link and `applied_on` date. A deploy tool's success message is not proof.
-5. Re-fetch the served page and compare it with the package's verification check. Match: `verified`, with the evidence and date in `live_evidence`. Mismatch or failed QA: hand to the rollback owner, then re-fetch and confirm the original value is served again, recording that evidence and date in `live_evidence`, before setting `rolled back`.
+5. Re-fetch the served page applying crawl rule 3's origin check and one-hop fetch, and compare it with the package's verification check. Match on the approved origin: `verified`, with the evidence and date in `live_evidence`. An off-origin final URL is not verified. Mismatch or failed QA: hand to the rollback owner, then re-fetch under the same origin check and confirm the original value is served again on the approved origin, recording that evidence and date in `live_evidence`, before setting `rolled back`; an off-origin final URL is not rolled back either.
 6. Only on `verified`: set `judge_after` 3-4 weeks after `applied_on`. Do not edit that page again before then.
 
-No write path in `brief.md`: deliver the package, set `unshipped: no write path`, and say so in the readout.
+When approved and there is no write path in `brief.md`: deliver the package, set `unshipped: no write path`, and say so in the readout. Denied or unanswered approval stays `held` under step 3, in this case too.
