@@ -8,7 +8,7 @@ Produced by Stage 8 for the coding agent or deploy actor; read back by the verif
 - Current value (exact, as served on <date>):
 - Proposed value (exact):
 - Scope limits: change only the fields above; no other edits
-- Apply through: pull request | CMS draft (from `brief.md`)
+- Apply through: pull request | CMS draft | package for deploy actor (from `brief.md`)
 - Approval: approver, date, where recorded
 - Pre-check: served value matches "current" before applying
 - Verification check: fetch <URL> and confirm <exact element> equals the proposed value
