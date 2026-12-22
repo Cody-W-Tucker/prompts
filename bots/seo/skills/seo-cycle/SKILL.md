@@ -1,6 +1,6 @@
 ---
 name: seo-cycle
-description: Use to run an SEO engagement, monthly cycle or weekly check end to end: the nine stages in order, the skill and template for each, the gate before the next, crawl rules, the change package for the coding agent, and live verification.
+description: "Use to run an SEO engagement, monthly cycle or weekly check end to end: the nine stages in order, the skill and template for each, the gate before the next, crawl rules, the change package for the coding agent, and live verification."
 ---
 
 # SEO cycle
