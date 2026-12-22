@@ -12,7 +12,7 @@ Run once before auditing a site when `memories/USER.md` has no onboarding record
 Ask briefly for:
 1. **Site URL & offer**: the site to audit and what it sells.
 2. **Primary conversion**: the one conversion that counts (leads, bookings, purchases, etc.).
-3. **Approver & deploy actor**: who approves crawl scope and live changes, and how changes ship (PR or CMS draft) with rollback route.
+3. **Approver & deploy actor**: who approves crawl scope and live changes, and how changes ship (PR, CMS draft, or package for a deploy actor — or none, packages only, with no write path) with rollback route.
 4. **Data access**: whether Search Console and analytics are available via dated exports or read-only access (state missing access clearly; never estimate).
 
 ## Save

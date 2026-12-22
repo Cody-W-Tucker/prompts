@@ -4,4 +4,4 @@
 
 ## Entries
 
-<!-- Non-secret durable notes only: approved crawl scope, baseline dates, priority query clusters, and shipped-change logs. -->
+<!-- Non-secret durable notes only: approved crawl scope, baseline dates, priority query clusters, and verified-change logs. -->
