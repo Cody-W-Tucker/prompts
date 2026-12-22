@@ -186,11 +186,11 @@
         "playbook": "playbook"
       },
       "locked": {
-        "lastModified": 1797725649,
-        "narHash": "sha256-A+EsEqFo7y5eHaEoYzSUmk4hGUOnpHOhf/WUv9TDxmM=",
+        "lastModified": 1797902757,
+        "narHash": "sha256-daCIHMsHfKZ+/naDWeAc04UL5FWw1zhxcDyK7Gm4HMU=",
         "owner": "Cody-W-Tucker",
         "repo": "Cognitive-Assistant",
-        "rev": "f2952d01cf9d68b19b821e80ec393ebfaba59030",
+        "rev": "c3b1637f450402d691f150376e01af848eabdba6",
         "type": "github"
       },
       "original": {
@@ -340,11 +340,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797620733,
-        "narHash": "sha256-fOKGLstSpL1i2YMJPWpMClJYc+EynvLdpuzDRaBGKCE=",
+        "lastModified": 1797805551,
+        "narHash": "sha256-FYAaSJdrwvdnsGBn+Cbe0J0zf9pHUfSwhbjYadzvYNQ=",
         "owner": "Cody-W-Tucker",
         "repo": "dev-templates",
-        "rev": "92fe53fa7db4c8f0bfb9a37f5ec027d44474f69e",
+        "rev": "4bc9f889418e38c6ebbc10001db42af0de99330c",
         "type": "github"
       },
       "original": {

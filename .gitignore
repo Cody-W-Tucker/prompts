@@ -1,6 +1,7 @@
 .direnv
 .env
 result
+.agents/skills/interview
 .agents/skills/persona-interview
 *.lock
 !flake.lock

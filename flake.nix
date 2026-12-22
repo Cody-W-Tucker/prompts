@@ -34,7 +34,7 @@
           tools = library.packages.${system};
         in
         {
-          inherit (tools) ca ca-workflow;
+          inherit (tools) ca interview;
           turn-check = playbook.packages.${system}.playbook-turn-check;
           after-merge = pkgs.writeShellApplication {
             name = "after-merge";
@@ -72,7 +72,7 @@
           default = pkgs.mkShell {
             packages = [
               pkgs.python314
-              tools.ca-workflow
+              tools.interview
               tools.langfuse
               tools.langfuse-push
               playbookTools
@@ -81,6 +81,7 @@
               export PYTHONPATH=${library}/persona
               export CA_REPO="$PWD"
               mkdir -p .agents/skills
+              ln -sfn ${library}/.agents/skills/interview .agents/skills/interview
               ln -sfn ${library}/.agents/skills/persona-interview .agents/skills/persona-interview
               ${playbookTools}/bin/playbook-open nix bash
             '';
