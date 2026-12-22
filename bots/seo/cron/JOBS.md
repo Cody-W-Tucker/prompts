@@ -17,5 +17,5 @@ hermes -p <profile> cron create "30 8 * * 1" \
 hermes -p <profile> cron create "0 9 1 * *" \
   --name "<profile>-monthly-readout" \
   --timezone America/Chicago \
-  --prompt "Refresh the ranked SEO work queue, re-fetch served pages for applied changes, set verified only with served-page evidence, and prepare the monthly service readout against Search Console and analytics baselines for account-manager."
+  --prompt "Refresh the ranked SEO work queue, re-fetch served pages for applied changes, set verified only with served-page evidence, on mismatch follow seo-cycle step 5 (hand to the rollback owner, re-fetch, set rolled back only on served-page evidence), and prepare the monthly service readout against Search Console and analytics baselines for account-manager."
 ```
