@@ -10,9 +10,9 @@ Change tools, rules and worker instructions there, never here.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
 
 Anything that exists to produce these, such as notes, profiles, candidates and ledgers, stays in `$CA_HOME` (default `~/.local/share/cognitive-assistant`). A prompt that implements a mechanism belongs in the library.
-The `persona-interview` workflow publishes the SOUL and its skills here when every gate passes.
+The `persona-interview` skill publishes the SOUL and its skills here when every gate passes.
 
-Enter with `nix develop`. It sets `CA_REPO` and links the `persona-interview` skill.
+Enter with `nix develop`. It sets `CA_REPO` and links the `interview` and `persona-interview` skills. `.interviews/consumers.json` selects the `persona` consumer for interviews run from this repository. Discover operations with `interview schema` and `interview call NAME` (one JSON object on stdin), or load the OpenCode plugin from the `library` input via `library.lib.interviewOpenCode { system = "x86_64-linux"; consumers = [ "persona" ]; }` and expose its `plugins` and `skills` paths to OpenCode.
 Never edit ledgers or interview notes by hand, and never read a `blind-test-notes.md` while writing the persona: those answers test it.
 After a merge, `nix run .#after-merge` publishes prompts and skills to Langfuse.
 
