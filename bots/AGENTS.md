@@ -23,8 +23,9 @@ When asked to install `<template>` for a specific `<client>` (e.g., *"install `s
    hermes profile install ./bots/<template> --name <profile> --alias
    ```
 3. **Pre-seed memory**: copy `templates/USER.md` and `templates/MEMORY.md` into `$HERMES_HOME/profiles/<profile>/memories/`. Fill in any non-secret facts already known about `<client>` (such as site URL, offer, approver, and the client's dedicated workspace path `Customers/<client>/<template>/`), leaving unknown fields as `[unset]` so the bot asks only for what is missing on first run. Placeholders (`[unset]`) are not an onboarding record.
-4. **Set display name & scoped `.env`**: set a clear `display_name` (e.g. `<Client> — SEO`) in the installed profile's `profile.yaml`, and copy `.env.EXAMPLE` to `.env` (mode `0600`) with only the keys this profile needs. Never copy another profile's full `.env`.
-5. **Verify**: run `hermes -p <profile> tools list` and confirm the active toolsets match `config.yaml`.
+4. **Set the working directory**: set `terminal.cwd` in the installed profile's `config.yaml` to the client workspace, e.g. `hermes -p <profile> config set terminal.cwd /path/to/Customers/<client>/<template>`. It applies to gateway chats and cron jobs (the CLI uses its launch directory). It sets the starting directory only and does not isolate clients; for isolation use the Docker terminal backend with only that client's folder mounted. Never set it in the template's `config.yaml`.
+5. **Set display name & scoped `.env`**: set a clear `display_name` (e.g. `<Client> — SEO`) in the installed profile's `profile.yaml`, and copy `.env.EXAMPLE` to `.env` (mode `0600`) with only the keys this profile needs. Never copy another profile's full `.env`.
+6. **Verify**: run `hermes -p <profile> tools list` and confirm the active toolsets match `config.yaml`; run `hermes -p <profile> config get terminal.cwd` and confirm it equals the `/path/to/Customers/<client>/<template>` set in step 4 for this profile.
 
 ## Execution ladder (for operational bots)
 

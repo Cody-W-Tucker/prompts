@@ -13,6 +13,7 @@ See [../AGENTS.md](../AGENTS.md) for per-client installation, memory pre-seeding
 ## Skills
 
 - `seo-getting-started` — First-run onboarding into `memories/USER.md` and `memories/MEMORY.md`.
+- `seo-cycle` — The nine stages in order, crawl rules, change packages for the coding agent, and live verification.
 - `site-audit` — Technical, crawl, and indexation audit.
 - `site-architecture` — URL structure, internal linking, and navigation hierarchy.
 - `on-page` — Titles, headings, content alignment, and passage optimization.

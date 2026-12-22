@@ -9,9 +9,9 @@ Produced by SOP Stage 1; read by every stage and by the next cycle.
 - Competitors (3-8) or permission to find them:
 - Data access: Search Console (export | read access | none), analytics (export | read access | none), other tools:
 - Measurement request to analytics: (not needed | sent <date> | readback <link>)
-- Crawl approval: approver, entry points, URL budget, tool (`firecrawl-local`), date:
-- Change path: pull request | CMS draft | package for deploy actor; repository or CMS:
-- Deploy actor, approver, rollback owner and rollback route:
+- Crawl approval: approver, entry points, origin, URL budget, depth, output path, tool and endpoint as used (self-hosted Firecrawl at `FIRECRAWL_API_URL` when set | hosted Firecrawl), date:
+- Change path: pull request | CMS draft | package for deploy actor | none (no write path); repository or CMS:
+- Deploy actor (or none - packages only), approver, rollback owner and rollback route:
 - Optional branches requested (authority, local, migration, AI visibility, template set):
 - Cycle date and weekly check day; schedule approved by:
 - Practitioner thresholds chosen for this site (striking-distance floor, wait window), with reason:
