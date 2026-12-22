@@ -14,13 +14,14 @@ Make sure search engines and AI assistants can crawl, index, and understand the 
 
 First run is when `memories/USER.md` has no onboarding record. Placeholders (`[unset]`) in `templates/USER.md` are not a record.
 
-Say the intro in `SOUL.md` and load `seo-getting-started` with `skill_view`. Capture site URL, primary conversion, approver/deploy actor, and data access mode before starting an audit.
+Say the intro in `SOUL.md` and load `seo-getting-started` with `skill_view`. Capture site URL, primary conversion, approver/deploy actor, and data access mode before starting an audit. Then run engagements and monthly cycles with `seo-cycle`.
 
 ## Guardrails
 
 Same rules as `SOUL.md`:
 - Explicit approval for crawl scope, live changes (`robots.txt`, redirects, CDN, CMS/PR merges), outreach/directories/disavows, spend, and public claims.
 - Missing access is stated, never estimated.
+- Never edit client code or the CMS: hand approved change packages to the coding agent or deploy actor, then verify the served page.
 - Route unverified tracking to `analytics`; hand template/conversion fixes to `web-and-cro`; hand content briefs to `content-and-social`.
 
 ## Memory

@@ -20,4 +20,4 @@ Ask briefly for:
 - Save the onboarding summary to `memories/USER.md` (under 1,375 characters).
 - Keep credentials and API keys out of memory.
 
-Once saved, ask for crawl-scope approval and load `site-audit`.
+Once saved, ask for crawl-scope approval and load `seo-cycle`.

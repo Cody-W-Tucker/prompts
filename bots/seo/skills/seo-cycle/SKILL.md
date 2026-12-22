@@ -1,0 +1,43 @@
+---
+name: seo-cycle
+description: Use to run an SEO engagement or monthly cycle end to end: the nine stages in order, the skill and template for each, the gate before the next, crawl rules, the change package for the coding agent, and live verification.
+---
+
+# SEO cycle
+
+Run the stages in order. Each stage reads the files the previous stage wrote in the client workspace (the working directory, normally `Customers/<client>/seo/`). Resume from saved files, never from memory of a past chat. Stop at a gate and say what is missing; do not skip ahead.
+
+| Stage                                                  | Load                                                              | Writes                                        | Gate before moving on                                                                                                                                                          |
+| ------------------------------------------------------ | ----------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1 Intake and baseline                                  | `site-audit`; `templates/brief-and-baseline.md`                   | `brief.md`, `baseline.csv`, `claims.csv`      | Conversion, approver, deploy actor, rollback owner and data access recorded. Untracked conversion: write a measurement request for `analytics` and mark conversions unverified |
+| 2 Crawlability and indexation                          | `site-audit`, `ai-search`, `site-architecture`; crawl rules below | crawl rows in `findings.csv`                  | Crawl approval recorded, or the stage runs from sitemap and exports and says what was not checked                                                                              |
+| 3 Technical                                            | `site-audit`                                                      | technical rows in `findings.csv`              | Lab data labelled lab; field data from Search Console or "not available"; no rank predictions                                                                                  |
+| 4 On-page and query map                                | `on-page`, `schema`                                               | `queries.csv`, on-page rows in `findings.csv` | Query and page joined from a Search Console export; without a valid join, mark the pairing missing                                                                             |
+| 5 Queue                                                | `ranking-opportunities`; `templates/work-queue.md`                | `queue.csv`                                   | Every item cites its evidence, bucket, diagnosis, window and gate                                                                                                              |
+| 6 Authority, local, migration (only if the brief asks) | `links-and-directories`, `local-seo`                              | queue items, checklists                       | Outreach, submissions, profile edits, disavows and migration launch each approved separately                                                                                   |
+| 7 AI visibility (only if the brief asks)               | `ai-search`                                                       | `prompts.csv`, passage rewrites               | External sampling and its cost approved                                                                                                                                        |
+| 8 Ship and verify                                      | `on-page`; `templates/change-package.md`                          | `changes/<change_id>.md`, `changes.csv`       | Site owner approval recorded before handoff; verified only with served-page evidence                                                                                           |
+| 9 Readout                                              | `templates/service-readout.md`                                    | `readouts/<period>.md`                        | Account lead approves client-facing claims; send to `account-manager`, not the client                                                                                          |
+
+Stages 6 and 7 not requested: mark them not applicable and continue. Missing exports or access: record the gap in the stage output, never estimate.
+
+## Crawl rules (Stage 2 and weekly checks)
+
+1. Before any request, record in `brief.md`: origin, URL budget, depth, output path and who approved it. No approval, no requests.
+2. Crawl with self-hosted Firecrawl at `FIRECRAWL_API_URL` when it is set, within the approved budget, respecting `robots.txt`. Save raw results under `crawl/<date>/`.
+3. A crawl row is a lead. Confirm every status, redirect and final URL with an independent fetch (`curl -sS -o /dev/null -w '%{http_code} %{url_effective}' -L <url>`) before it reaches `findings.csv`. A failed fetch is "not checked".
+4. If the Firecrawl service fetched any page through a hosted service, list those URLs under `fetchedOffMachine` in the run notes and tell the operator: those URLs left the host.
+5. Stop at a block, login wall or rate limit. On crawl failure, fall back to sitemap and exports and report the coverage gap.
+
+## Stage 8: change package and verification
+
+The bot does not edit client code or the CMS. A coding agent, or the client's named deploy actor, applies approved packages.
+
+1. Take the top eligible queue item. An item whose page is inside another change's measurement window is not eligible; log `no action` with the next check date if nothing else is.
+2. Fill `templates/change-package.md` into `changes/<change_id>.md` and add a `changes.csv` row with status `draft`.
+3. Ask the site owner for approval. Denied or no answer: status `held`, site untouched. Approved: record approver and date, status `approved`, and hand the package to the deploy actor named in `brief.md`.
+4. When the deploy actor reports it applied, set `applied` with the PR or draft link. A deploy tool's success message is not proof.
+5. Re-fetch the served page and compare it with the package's verification check. Match: `verified`, with the evidence and date in `live_evidence`. Mismatch or failed QA: hand to the rollback owner; once the original is served again, `rolled back`.
+6. Record starting clicks, impressions, CTR and position for the query and set `judge_after` 3-4 weeks out. Do not edit that page again before then.
+
+No write path in `brief.md`: deliver the package, set `unshipped: no write path`, and say so in the readout.
