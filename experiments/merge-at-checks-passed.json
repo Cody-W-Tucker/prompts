@@ -1,0 +1,27 @@
+{
+  "id": "merge-at-checks-passed",
+  "noticed": "Outside the NixOS repo, finished one-off pull requests still wait for a reply that only says to merge them.",
+  "cause": "The playbook and the shared shipping rule merged only on explicit authorization, which the person had granted only for NixOS and Cognitive Assistant.",
+  "change": "A personal harness part gives standing authorization to merge one-off pull requests at checks-passed in every project, and asks once for a whole stack.",
+  "expect": "Replies that only approve a merge become rarer across projects.",
+  "direction": "down",
+  "changed_at": "2026-12-23T20:07:16-06:00",
+  "enough": 800,
+  "prompt": {
+    "name": "harness/context/opencode",
+    "version": 9
+  },
+  "detector": {
+    "reply": "^(yes|yeah|yep|ok|okay|sure|please|go ahead|and|,|\\.|!|\\s|just|you can)*\\bmerge( (it|this|both|them|all|the pr|\\d+))*[.!\\s]*$"
+  },
+  "baseline": {
+    "exchanges": 775,
+    "hits": 7,
+    "sessions": 96,
+    "sessions_hit": 7,
+    "since": "2026-12-16T20:07:16-06:00"
+  },
+  "opened_at": "2026-12-24T02:08:04+00:00",
+  "opened_by": "ses_d5a4f781affezMOibVk3RxD7jk",
+  "verdict": null
+}
