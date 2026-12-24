@@ -7,10 +7,14 @@
       url = "github:Cody-W-Tucker/dev-templates";
       inputs.nixpkgs.follows = "library/nixpkgs";
     };
+    vision = {
+      url = "github:kunchenguid/vision";
+      flake = false;
+    };
   };
 
   outputs =
-    { self, library, playbook, ... }:
+    { self, library, playbook, vision, ... }:
     let
       inherit (library.inputs) nixpkgs;
       forEachSystem = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
@@ -25,6 +29,7 @@
         inherit (hermes) artifacts;
         inherit (harness) context;
         inherit hermes harness;
+        skills.vision = "${vision}/skills/vision";
       };
 
       packages = forEachSystem (
@@ -35,6 +40,8 @@
         in
         {
           inherit (tools) ca interview;
+          acpx = pkgs.callPackage ./harness/packages/acpx { };
+          lavish-axi = pkgs.callPackage ./harness/packages/lavish-axi { };
           turn-check = playbook.packages.${system}.playbook-turn-check;
           after-merge = pkgs.writeShellApplication {
             name = "after-merge";

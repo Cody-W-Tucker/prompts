@@ -379,7 +379,8 @@
     "root": {
       "inputs": {
         "library": "library",
-        "playbook": "playbook_2"
+        "playbook": "playbook_2",
+        "vision": "vision"
       }
     },
     "systems": {
@@ -409,6 +410,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "vision": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795397261,
+        "narHash": "sha256-nHweNF9lUhwbeC58XBSlgGfbVGZvJTfRoNAO/vLdkoQ=",
+        "owner": "kunchenguid",
+        "repo": "vision",
+        "rev": "acf4d656188e55ce9633774e4d0c848e9ae49a02",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kunchenguid",
+        "repo": "vision",
         "type": "github"
       }
     }
