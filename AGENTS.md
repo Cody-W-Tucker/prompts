@@ -1,8 +1,8 @@
 # prompts
 
-This repository holds only finished things in use: the persona and its skills, and the bots.
+This repository holds only finished things in use: the persona and its skills, the bots, and exported coding-harness skills with their own tools.
 The functionality lives in the public Cognitive-Assistant repository, which this flake takes as its `library` input.
-Change tools, rules and worker instructions there, never here.
+Change tools, rules and worker instructions there, never here — except a skill's own tools, which ship here with it.
 
 - `hermes/`: `default.nix` orders `prefix/` and `suffix/` parts around the published persona (`SOUL.md`). Skills live in `skills/<slug>/`, one skill each with no grouping folders.
 - `harness/`: `default.nix` selects and orders `context/` parts for each coding client and exports the same text for publication.
