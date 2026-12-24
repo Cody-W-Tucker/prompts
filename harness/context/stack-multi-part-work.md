@@ -1,0 +1,1 @@
+When work has more than one reviewable part, or the person adds to work whose pull request is still open, build each part as a layer of one stack (see the `playbook-ship` skill). Keep going without asking whether to stack a part or waiting for a merge between layers.

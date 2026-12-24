@@ -6,6 +6,8 @@ let
     ./context/brief-subagents.md
     ./context/track-background-jobs.md
     ./context/handle-shipping-gates.md
+    (personal ./context/merge-at-checks-passed.md)
+    (personal ./context/stack-multi-part-work.md)
     ./context/verify-delegated-work.md
     (personal ./context/recover-missing-tools.md)
   ] ++ lib.optional devShell ./context/enter-project-dev-shell.md
