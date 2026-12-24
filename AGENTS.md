@@ -1,11 +1,12 @@
 # prompts
 
-This repository holds only finished things in use: the persona and its skills, and the bots.
+This repository holds only finished things in use: the persona and its skills, the bots, and exported coding-harness skills with their own tools.
 The functionality lives in the public Cognitive-Assistant repository, which this flake takes as its `library` input.
-Change tools, rules and worker instructions there, never here.
+Change tools, rules and worker instructions there, never here — except a skill's own tools, which ship here with it.
 
 - `hermes/`: `default.nix` orders `prefix/` and `suffix/` parts around the published persona (`SOUL.md`). Skills live in `skills/<slug>/`, one skill each with no grouping folders.
 - `harness/`: `default.nix` selects and orders `context/` parts for each coding client and exports the same text for publication.
+  The flake also exports coding-harness skills in `lib.skills` (`vision` comes from the `vision` input) and, in `harness/packages/<name>/`, the tools those skills run (`acpx`, `lavish-axi`). A skill's own tools are the one kind of package that lives here.
 - `bots/<name>/`: one specialist bot template each, as a self-contained Hermes profile distribution (`distribution.yaml`, `README.md`, `SOUL.md`, `AGENTS.md`, minimal `config.yaml`, `templates/USER.md` & `MEMORY.md`, `.env.EXAMPLE`, `skills/<slug>/`, and `tests/smoke.sh`). `bots/README.md` says how Hermes installs one. These are seeds: the installed bot owns its copies. Skill names are unique across the whole repository.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
 
