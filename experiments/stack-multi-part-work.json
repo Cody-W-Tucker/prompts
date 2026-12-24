@@ -1,0 +1,27 @@
+{
+  "id": "stack-multi-part-work",
+  "noticed": "Agents ask whether to put an add-on on the open branch or a new pull request, and multi-part work drags while each piece waits.",
+  "cause": "No standing rule said to stack multi-part work and add-ons without asking.",
+  "change": "A personal harness part tells agents to build each reviewable part as a layer of one stack and keep going without asking or waiting for merges between layers.",
+  "expect": "Agent questions about which branch or pull request an add-on goes on become rarer.",
+  "direction": "down",
+  "changed_at": "2026-12-23T20:07:16-06:00",
+  "enough": 1500,
+  "prompt": {
+    "name": "harness/context/opencode",
+    "version": 9
+  },
+  "detector": {
+    "answer": "\\b(shall i|should i|want me to|can i|do you want me to)\\b[^?]*\\b(same|this|that|the open|a separate|another|new|follow-up|second) (branch|merge|pr|pull request|stack|layer)\\b[^?]*\\?"
+  },
+  "baseline": {
+    "exchanges": 2215,
+    "hits": 9,
+    "sessions": 401,
+    "sessions_hit": 8,
+    "since": "2026-11-23T20:07:16-06:00"
+  },
+  "opened_at": "2026-12-24T02:09:50+00:00",
+  "opened_by": "ses_d5a4f781affezMOibVk3RxD7jk",
+  "verdict": null
+}
