@@ -1,14 +1,11 @@
 { lib }:
 let
   personal = path: { inherit path; scope = "personal"; };
-  common = { devShell ? false, shell ? true }: [
+  interactive = [ (personal ./context/merge-at-checks-passed.md) ];
+  common = { devShell ? false, shell ? true, pipeline ? false }: [
     ./context/delegate-independent-work.md
     ./context/brief-subagents.md
-    ./context/separate-pipeline-step-role.md
-    ./context/track-background-jobs.md
-    ./context/handle-shipping-gates.md
-    (personal ./context/merge-at-checks-passed.md)
-    (personal ./context/stack-multi-part-work.md)
+  ] ++ lib.optionals (!pipeline) interactive ++ [
     ./context/verify-delegated-work.md
     (personal ./context/recover-missing-tools.md)
   ] ++ lib.optional devShell ./context/enter-project-dev-shell.md
@@ -30,16 +27,18 @@ let
     ./context/list-changed-files-from-status.md
   ];
   clients = {
-    managed-shell = common { };
+    managed-shell = common { pipeline = true; };
     minimal-shell = common { devShell = true; };
     opencode = [ (personal ./context/accept-rtk-rewrites.md) ] ++ common { shell = false; };
   };
   pathOf = part: part.path or part;
   slug = part: lib.removeSuffix ".md" (builtins.baseNameOf (pathOf part));
-  context = builtins.mapAttrs (_: lib.concatMapStrings (part: builtins.readFile (pathOf part) + "\n")) clients;
+  compose = lib.concatMapStrings (part: builtins.readFile (pathOf part) + "\n");
+  context = builtins.mapAttrs (_: compose) clients;
 in
 {
   inherit context;
+  interactive = compose interactive;
   manifest = {
     composed = context;
     prompts = builtins.mapAttrs (_: map slug) clients;

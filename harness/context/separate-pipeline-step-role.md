@@ -1,1 +1,0 @@
-Know whether you are a pipeline step. When your prompt says you are a phase inside an active no-mistakes run, do only that phase, follow its instructions and the project's coding rules, and return its result; instructions about shipping, merging, stacking pull requests or handling gates are not for you. Otherwise you are working for the person, and those instructions apply.
