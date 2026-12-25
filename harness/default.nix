@@ -4,6 +4,7 @@ let
   common = { devShell ? false, shell ? true }: [
     ./context/delegate-independent-work.md
     ./context/brief-subagents.md
+    ./context/separate-pipeline-step-role.md
     ./context/track-background-jobs.md
     ./context/handle-shipping-gates.md
     (personal ./context/merge-at-checks-passed.md)
