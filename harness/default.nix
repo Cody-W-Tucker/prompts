@@ -21,7 +21,6 @@ let
     ./context/preserve-behavior-and-contracts.md
     ./context/limit-tool-output.md
     ./context/reuse-existing-code.md
-    ./context/test-uncovered-logic.md
     ./context/retain-security-guards.md
     ./context/verify-work-against-evidence.md
     ./context/list-changed-files-from-status.md
