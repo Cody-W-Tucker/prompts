@@ -1,0 +1,23 @@
+{
+  "id": "defer-tests-to-project",
+  "noticed": "In projects whose instructions forbid automated tests, agents still add test files and the person has to ask for them to be deleted.",
+  "cause": "The harness part told agents to add regression tests in every project, contradicting projects that say not to add tests.",
+  "change": "The regression-test part now yields when the project's instructions say not to add tests.",
+  "expect": "Replies asking to remove or stop adding tests become rarer.",
+  "direction": "down",
+  "changed_at": "2026-12-26T07:32:49-06:00",
+  "enough": 3500,
+  "detector": {
+    "reply": "\\b(remove|delete|drop|don.?t (add|write)|no need for|stop (adding|writing)|why (did you add|are there))\\b[^.?!]{0,30}\\b(tests?|fixtures?)\\b"
+  },
+  "baseline": {
+    "exchanges": 3485,
+    "hits": 4,
+    "sessions": 650,
+    "sessions_hit": 4,
+    "since": "2026-10-27T07:32:49-06:00"
+  },
+  "opened_at": "2026-12-26T13:34:40+00:00",
+  "opened_by": "ses_d4f39e3f3ffecvhhBYri0yZIJZ",
+  "verdict": null
+}
