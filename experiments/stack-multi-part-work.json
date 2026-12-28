@@ -6,7 +6,7 @@
   "expect": "Agent questions about which branch or pull request an add-on goes on become rarer.",
   "direction": "down",
   "changed_at": "2026-12-23T20:07:16-06:00",
-  "enough": 1500,
+  "enough": 1793,
   "prompt": {
     "name": "harness/context/opencode",
     "version": 9

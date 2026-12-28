@@ -6,7 +6,7 @@
   "expect": "Replies that only approve a merge become rarer across projects.",
   "direction": "down",
   "changed_at": "2026-12-23T20:07:16-06:00",
-  "enough": 800,
+  "enough": 873,
   "prompt": {
     "name": "harness/context/opencode",
     "version": 9

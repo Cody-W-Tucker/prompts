@@ -6,7 +6,7 @@
   "expect": "Replies asking for more or less detail stay as rare as before or become rarer.",
   "direction": "down",
   "changed_at": "2026-12-20T01:11:46+00:00",
-  "enough": 400,
+  "enough": 865,
   "prompt": {
     "name": "harness/context/opencode",
     "version": 6

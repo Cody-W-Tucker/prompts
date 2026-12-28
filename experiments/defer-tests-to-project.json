@@ -6,7 +6,7 @@
   "expect": "Replies asking to remove or stop adding tests become rarer.",
   "direction": "down",
   "changed_at": "2026-12-26T07:32:49-06:00",
-  "enough": 3500,
+  "enough": 8602,
   "detector": {
     "reply": "\\b(remove|delete|drop|don.?t (add|write)|no need for|stop (adding|writing)|why (did you add|are there))\\b[^.?!]{0,30}\\b(tests?|fixtures?)\\b"
   },
