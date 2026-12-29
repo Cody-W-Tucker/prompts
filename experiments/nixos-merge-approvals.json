@@ -20,5 +20,16 @@
   },
   "opened_at": "2026-12-16T01:04:26+00:00",
   "opened_by": "ses_d83f7766dffdHIlfgxs2qIFZro",
-  "verdict": null
+  "verdict": {
+    "result": "worked",
+    "reason": "Merge-only replies fell from 5.8% to 0.7% of exchanges (3 of 425). All three were deliberate waits: two for a group of pull requests, where agents are meant to ask once, and one where the person was to see the result first. A search for replies objecting to an unasked merge found none, though that pattern only catches explicit wording.",
+    "after": {
+      "exchanges": 425,
+      "hits": 3,
+      "sessions": 68,
+      "sessions_hit": 3
+    },
+    "judged_by": "ses_d4069b691ffebmBAGUYKAAPAa0",
+    "judged_at": "2026-12-29T03:29:59+00:00"
+  }
 }
