@@ -5,7 +5,7 @@ The functionality lives in the public Cognitive-Assistant repository, which this
 Change tools, rules and worker instructions there, never here — except a skill's own tools, which ship here with it.
 
 - `hermes/`: `default.nix` orders `prefix/` and `suffix/` parts around the published persona (`SOUL.md`). Skills live in `skills/<slug>/`, one skill each with no grouping folders.
-- `harness/`: `default.nix` selects and orders `context/` parts for each coding client and exports the same text for publication. No Mistakes runs its pipeline steps with Pi, so `managed-shell` leaves out the `interactive` parts, and Pi receives those through the playbook's `programs.playbook.interactiveContext`. Parts here state the person's preferences; how agents work with `project` and No Mistakes belongs in the playbook.
+- `harness/`: `default.nix` selects and orders `context/` parts for each coding client and exports the same text for publication. No Mistakes runs its pipeline steps with Pi, so `managed-shell` leaves out the `interactive` parts, and Pi receives those through Kiwari's `programs.kiwari.interactiveContext`. Parts here state the person's preferences; how agents work with `kiwari` and No Mistakes belongs in Kiwari.
   The flake also exports coding-harness skills in `lib.skills` (`vision` comes from the `vision` input) and, in `harness/packages/<name>/`, the tools those skills run (`acpx`, `lavish-axi`). A skill's own tools are the one kind of package that lives here.
 - `bots/<name>/`: one specialist bot template each, as a self-contained Hermes profile distribution (`distribution.yaml`, `README.md`, `SOUL.md`, `AGENTS.md`, minimal `config.yaml`, `templates/USER.md` & `MEMORY.md`, `.env.EXAMPLE`, `skills/<slug>/`, and `tests/smoke.sh`). `bots/README.md` says how Hermes installs one. These are seeds: the installed bot owns its copies. Skill names are unique across the whole repository.
 - `experiments/`: one record per fix being tested, written by the `experiment` command. Never put quotes, names or client details in one.
@@ -23,9 +23,9 @@ This repository is public. Write skills so they hold for any business, and keep 
 
 Use [change-prompt](.agents/skills/change-prompt/SKILL.md) before adding, editing, or reviewing prompt parts. Give each file one independently removable job and name it for that job.
 
-## Playbook
+## Kiwari
 
-Before your first edit in a session, run `nix run --inputs-from . playbook#playbook-agents -- show` and follow its output as part of this file.
+Before your first edit in a session, run `nix run --inputs-from . kiwari -- agents show` and follow its output as part of this file.
 It says how a change is delivered, what the checks expect, where decisions go and how work is reported.
-Do not copy its text here: it comes from the playbook version this project runs, so an update brings the new text with it.
+Do not copy its text here: it comes from the Kiwari version this project runs, so an update brings the new text with it.
 Where this file says something different about this project, this file wins.

@@ -1,0 +1,25 @@
+name: Kiwari PR
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  pr-gate:
+    name: Kiwari PR gate
+    if: github.event_name == 'pull_request'
+    uses: Cody-W-Tucker/kiwari/.github/workflows/pr-gate.yml@4efd814103bfbb4d26984c832c62dff04f968463
+  verify:
+    name: Kiwari CI
+    if: >-
+      (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) ||
+      github.base_ref == github.event.repository.default_branch
+    concurrency:
+      group: kiwari-verify-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    permissions:
+      contents: read
+    uses: Cody-W-Tucker/kiwari/.github/workflows/verify.yml@4efd814103bfbb4d26984c832c62dff04f968463

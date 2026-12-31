@@ -3,8 +3,8 @@
 
   inputs = {
     library.url = "github:Cody-W-Tucker/Cognitive-Assistant";
-    playbook = {
-      url = "github:Cody-W-Tucker/dev-templates";
+    kiwari = {
+      url = "github:Cody-W-Tucker/kiwari";
       inputs.nixpkgs.follows = "library/nixpkgs";
     };
     vision = {
@@ -14,7 +14,7 @@
   };
 
   outputs =
-    { self, library, playbook, vision, ... }:
+    { self, library, kiwari, vision, ... }:
     let
       inherit (library.inputs) nixpkgs;
       forEachSystem = nixpkgs.lib.genAttrs [ "x86_64-linux" ];
@@ -42,7 +42,7 @@
           inherit (tools) ca interview;
           acpx = pkgs.callPackage ./harness/packages/acpx { };
           lavish-axi = pkgs.callPackage ./harness/packages/lavish-axi { };
-          turn-check = playbook.packages.${system}.playbook-turn-check;
+          turn-check = kiwari.packages.${system}.turn-check;
           after-merge = pkgs.writeShellApplication {
             name = "after-merge";
             runtimeInputs = [ tools.langfuse-push ];
@@ -60,9 +60,9 @@
           pkgs = nixpkgs.legacyPackages.${system};
         in
         {
-          playbook = pkgs.runCommandLocal "playbook-lint" { } ''
+          kiwari = pkgs.runCommandLocal "kiwari-lint" { } ''
             cd ${self}
-            ${playbook.packages.${system}.playbook-lint}/bin/playbook-lint
+            ${kiwari.packages.${system}.lint}/bin/lint
             touch $out
           '';
         }
@@ -73,7 +73,7 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           tools = library.packages.${system};
-          playbookTools = playbook.packages.${system}.playbook-tools;
+          kiwariTools = kiwari.packages.${system}.tools;
         in
         {
           default = pkgs.mkShell {
@@ -82,7 +82,7 @@
               tools.interview
               tools.langfuse
               tools.langfuse-push
-              playbookTools
+              kiwariTools
             ];
             shellHook = ''
               export PYTHONPATH=${library}/persona
@@ -90,7 +90,7 @@
               mkdir -p .agents/skills
               ln -sfn ${library}/.agents/skills/interview .agents/skills/interview
               ln -sfn ${library}/.agents/skills/persona-interview .agents/skills/persona-interview
-              ${playbookTools}/bin/playbook-open nix bash
+              ${kiwariTools}/bin/kiwari open nix bash
             '';
           };
         }
