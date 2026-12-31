@@ -2,28 +2,38 @@
 let
   personal = path: { inherit path; scope = "personal"; };
   interactive = [ (personal ./context/merge-at-checks-passed.md) ];
-  common = { devShell ? false, shell ? true, pipeline ? false }: [
-    ./context/delegate-independent-work.md
-    ./context/brief-subagents.md
-  ] ++ lib.optionals (!pipeline) interactive ++ [
-    ./context/verify-delegated-work.md
-    (personal ./context/recover-missing-tools.md)
-  ] ++ lib.optional devShell ./context/enter-project-dev-shell.md
-    ++ lib.optional shell ./context/parallelize-independent-work.md ++ [
-    ./context/target-file-reads.md
-  ] ++ lib.optional shell ./context/batch-file-edits.md ++ [
-    ./context/minimize-diffs.md
-  ] ++ lib.optionals shell [
-    ./context/omit-unnecessary-boilerplate.md
-    ./context/preserve-signature-types.md
-    ./context/match-report-depth.md
-  ] ++ [
-    ./context/preserve-behavior-and-contracts.md
-    ./context/limit-tool-output.md
-    ./context/reuse-existing-code.md
-    ./context/retain-security-guards.md
-    ./context/verify-work-against-evidence.md
-    ./context/list-changed-files-from-status.md
+  common = { devShell ? false, shell ? true, pipeline ? false }: builtins.concatLists [
+    [
+      ./context/delegate-independent-work.md
+      ./context/brief-subagents.md
+    ]
+    (lib.optionals (!pipeline) interactive)
+    [
+      ./context/verify-delegated-work.md
+      (personal ./context/recover-missing-tools.md)
+    ]
+    (lib.optional devShell ./context/enter-project-dev-shell.md)
+    (lib.optional shell ./context/parallelize-independent-work.md)
+    [
+      ./context/target-file-reads.md
+    ]
+    (lib.optional shell ./context/batch-file-edits.md)
+    [
+      ./context/minimize-diffs.md
+    ]
+    (lib.optionals shell [
+      ./context/omit-unnecessary-boilerplate.md
+      ./context/preserve-signature-types.md
+      ./context/match-report-depth.md
+    ])
+    [
+      ./context/preserve-behavior-and-contracts.md
+      ./context/limit-tool-output.md
+      ./context/reuse-existing-code.md
+      ./context/retain-security-guards.md
+      ./context/verify-work-against-evidence.md
+      ./context/list-changed-files-from-status.md
+    ]
   ];
   clients = {
     managed-shell = common { pipeline = true; };
